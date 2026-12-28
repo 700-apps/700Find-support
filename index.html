@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>700 Find • Setup & support</title>
+<style>body{font:17px/1.65 system-ui;background:#eff6f5;color:#092c37;margin:0 auto;max-width:740px;padding:24px}header,details,section{border-radius:20px;padding:20px;margin-bottom:12px;background:white}header{color:white;background:#092c37}img{vertical-align:middle;width:62px}summary,button{cursor:pointer;font-weight:650}button{background:#67f4c4;color:#092c37;padding:12px;border:none;border-radius:12px;font-size:16px}a{color:#09695c}h1{margin:8px 0}#lang{float:inline-end}</style>
+<header><button id="lang">العربية</button><h1><img src="icon.png" alt=""> 700 Find</h1><div id="intro"></div></header>
+<main></main>
+<section id="flash"><h2 id="install"></h2><p id="warning"></p>
+<b>Tag • الغرض</b> <esp-web-install-button manifest="./tag/manifest.json"><span slot="unsupported">Use Chrome or Edge on a computer</span></esp-web-install-button><hr>
+<b>Room • الغرفة</b> <esp-web-install-button manifest="./room/manifest.json"><span slot="unsupported">Use Chrome or Edge on a computer</span></esp-web-install-button>
+<p><a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x</a></p></section>
+<section><a href="privacy.html">Privacy policy • سياسة الخصوصية</a><p>700-Apps • <a href="mailto:info@700apps.jo">info@700apps.jo</a></p></section>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<script type="module">
+const steps=await (await fetch("guide.json")).json();
+function render(ar){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+ document.getElementById('lang').textContent=ar?'English':'العربية';
+ document.getElementById('intro').textContent=ar?'دليل الإعداد والدعم':'Setup & support';
+ document.getElementById('install').textContent=ar?'برمجة لوحة ESP32':'Install on an ESP32';
+ document.getElementById('warning').textContent=ar?'للوحة ESP32 الأصلية فقط. ستُستبدل البرمجيات. استخدم Chrome أو Edge على الكمبيوتر.':'Classic ESP32 only. Installing overwrites the selected board firmware. Use desktop Chrome or Edge. Do not use these files on a StickS3.';
+ const main=document.querySelector('main'); main.replaceChildren();
+ steps.forEach((row,i)=>{let d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent=row[+ar];p.textContent=row[2+Number(ar)];d.append(s,p);d.open=i<2;main.append(d)});
+ document.getElementById('lang').onclick=()=>render(!ar);
+}
+render(navigator.language.startsWith('ar'));
+</script></html>
